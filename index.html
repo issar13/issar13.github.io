@@ -363,6 +363,142 @@
                     </div>
                 </section>
 
+                <!-- Personal Projects -->
+                <section class="projects-section section" data-aos="fade-up">
+                    <div class="section-inner">
+                        <div class="card-tab"><span class="tab-dots"><i></i><i></i><i></i></span><span class="tab-label">side-projects.ts</span><i class="fas fa-chevron-down tab-chevron"></i></div>
+                        <div class="card-body">
+                        <h2 class="heading">Personal Projects</h2>
+                        <p class="section-intro">Products I designed, built and run on my own, end to end.</p>
+
+                        <!-- Personal Project 1: SpareEye -->
+                        <div class="project-card">
+                            <div class="project-card-banner banner-teal">
+                                <div class="banner-icon"><i class="fas fa-video"></i></div>
+                                <div class="banner-label">Home Security</div>
+                            </div>
+                            <div class="project-card-body">
+                                <h3 class="project-title">SpareEye</h3>
+                                <p class="project-summary">Turns a spare computer into a private, subscription-free security camera with motion-triggered recording.</p>
+                                <div class="tech-stack">
+                                    <span class="tech-pill">Go</span>
+                                    <span class="tech-pill">Wails</span>
+                                    <span class="tech-pill">TypeScript</span>
+                                    <span class="tech-pill">Vite</span>
+                                    <span class="tech-pill">OpenCV</span>
+                                    <span class="tech-pill">Telegram Bot API</span>
+                                    <span class="tech-pill">NSIS</span>
+                                </div>
+                                <div class="project-links">
+                                    <a class="project-link" href="https://spare-eye.netlify.app" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Website</a>
+                                    <a class="project-link" href="https://github.com/issar13/spare-eye" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                                </div>
+                                <button class="btn-expand" onclick="toggleProject(this)">
+                                    <span class="expand-text">View Engineering Details</span>
+                                    <i class="fas fa-chevron-down expand-icon"></i>
+                                </button>
+                                <div class="project-details" style="display:none;">
+                                    <div class="detail-section">
+                                        <h4><i class="fas fa-layer-group"></i> Overview</h4>
+                                        <p>Designed and built a desktop security camera that watches a webcam, USB or network camera for movement and saves snapshots and video clips on the local machine. It sends desktop notifications, supports optional Telegram alerts with remote record, stop and get commands, switches between day and night sensitivity profiles, and cleans up old footage with retention rules. It ships as a Windows and Linux desktop app, a headless CLI, and a static landing page.</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4><i class="fas fa-sitemap"></i> Architecture</h4>
+                                        <ul>
+                                            <li>Camera feeds a motion detector, which triggers snapshots and a video recorder that write to local storage</li>
+                                            <li>Desktop notifications and optional Telegram alerts fan out from detector events, and neither knows the detector exists</li>
+                                            <li>The desktop app (Wails) and Telegram chat act as controllers for arming, recording and retrieving clips</li>
+                                            <li>Strict one-way package dependencies keep the notifier swappable and the detector testable without a network</li>
+                                            <li>Typed event stream lets the CLI and the UI render from the same source</li>
+                                        </ul>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4><i class="fas fa-exclamation-triangle"></i> Engineering Challenges</h4>
+                                        <ul>
+                                            <li>Camera drivers that can kill the process with no panic to recover, solved by enumerating cameras in a re-executed child process that announces each index before opening it</li>
+                                            <li>Reading a lighting change as motion, solved with a running-average background model instead of frame-to-frame differencing</li>
+                                            <li>Memory growth while encoding clips, solved with a bounded frame queue that sheds load and reports dropped frames</li>
+                                            <li>Native OpenCV memory outside the Go garbage collector, managed with explicit single ownership of every image buffer</li>
+                                            <li>Network cameras that drop out, handled with reconnection and exponential backoff instead of giving up</li>
+                                        </ul>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4><i class="fas fa-code-branch"></i> Key Decision</h4>
+                                        <p>Built it offline-first: motion detection, recording and storage all run on the user's machine, with no cloud account and no service to sign up for. Nothing leaves the computer unless the user connects their own Telegram bot, and the docs say so plainly.</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4><i class="fas fa-chart-line"></i> Impact</h4>
+                                        <p>Gives anyone with a spare computer and a camera a working security setup with no subscription and no footage held by a third party, private by default and controllable from a phone when they choose.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Project 2: Lifever -->
+                        <div class="project-card">
+                            <div class="project-card-banner banner-lime">
+                                <div class="banner-icon"><i class="fas fa-book-open"></i></div>
+                                <div class="banner-label">Family Chronicle</div>
+                            </div>
+                            <div class="project-card-body">
+                                <h3 class="project-title">Lifever</h3>
+                                <p class="project-summary">A private family chronicle for timelines, written memories, photos and voice recordings, handed down to the next generation.</p>
+                                <div class="tech-stack">
+                                    <span class="tech-pill">React</span>
+                                    <span class="tech-pill">TypeScript</span>
+                                    <span class="tech-pill">Go</span>
+                                    <span class="tech-pill">PostgreSQL</span>
+                                    <span class="tech-pill">Turborepo</span>
+                                    <span class="tech-pill">Docker</span>
+                                </div>
+                                <div class="project-links">
+                                    <a class="project-link" href="https://lifever.live" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Website</a>
+                                </div>
+                                <button class="btn-expand" onclick="toggleProject(this)">
+                                    <span class="expand-text">View Engineering Details</span>
+                                    <i class="fas fa-chevron-down expand-icon"></i>
+                                </button>
+                                <div class="project-details" style="display:none;">
+                                    <div class="detail-section">
+                                        <h4><i class="fas fa-layer-group"></i> Overview</h4>
+                                        <p>Designed and built a private chronicle for a family: profiles, timelines, written memories, photos and original voice recordings. Owners invite relatives to read or contribute, and can hand a chronicle to a child on a date they choose. Voice memories can be transcribed and places can be pinned on a map.</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4><i class="fas fa-sitemap"></i> Architecture</h4>
+                                        <ul>
+                                            <li>Go API and React web app in one pnpm and Turborepo monorepo</li>
+                                            <li>OpenAPI contract generating the Go server types and the TypeScript client, with a CI-style drift check</li>
+                                            <li>PostgreSQL with typed SQL generated by sqlc, goose migrations, and S3-compatible object storage for media</li>
+                                            <li>Self-hosted Whisper container for voice transcription and OpenStreetMap search for places</li>
+                                            <li>Containerised deployment behind Cloudflare at lifever.live, with the landing page on Netlify</li>
+                                        </ul>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4><i class="fas fa-exclamation-triangle"></i> Engineering Challenges</h4>
+                                        <ul>
+                                            <li>Keeping each family's data separate even if a query is wrong, solved with database-level row-level security and a scope set on every connection</li>
+                                            <li>Letting a child inherit a chronicle on a chosen date, with the chronicle sealed until then</li>
+                                            <li>Working out kinship (generation, side, direct line) from a family tree, done in SQL with a recursive query</li>
+                                            <li>Uploading and playing back audio without routing files through the API, using presigned URLs</li>
+                                            <li>Keeping the Go API and the React client in sync as the API changes, using one OpenAPI contract as the source of truth</li>
+                                        </ul>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4><i class="fas fa-code-branch"></i> Key Decision</h4>
+                                        <p>Enforced per-chronicle isolation in PostgreSQL with row-level security rather than only in application code. The API connects as a restricted role with no superuser or bypass rights, and refuses to start in production otherwise, so a bug in a query cannot expose another family's memories.</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4><i class="fas fa-chart-line"></i> Impact</h4>
+                                        <p>Gives families a private place to keep memories and voices that is safe by design and can be passed on to the next generation when the owner decides.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        </div><!-- /card-body -->
+                    </div>
+                </section>
+
                 <!-- Experience -->
                 <section class="experience section" data-aos="fade-up">
                     <div class="section-inner">
