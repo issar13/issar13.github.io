@@ -13,6 +13,8 @@
     --accent-blue:   #58a6ff;
     --accent-orange: #e3b341;
     --accent-purple: #f472b6;
+    --accent-teal:   #2dd4bf;
+    --accent-lime:   #a3e635;
     --text-primary:  #e6edf3;
     --text-secondary:#8b949e;
     --text-muted:    #6e7681;
@@ -482,12 +484,16 @@ code {
 .banner-blue   { background: linear-gradient(135deg,#0c2a4a 0%,#081b30 100%); border-bottom: 1px solid rgba(88,166,255,0.18); }
 .banner-orange { background: linear-gradient(135deg,#3a2a0e 0%,#251c08 100%); border-bottom: 1px solid rgba(227,179,65,0.18); }
 .banner-purple { background: linear-gradient(135deg,#3d1030 0%,#280a1e 100%); border-bottom: 1px solid rgba(244,114,182,0.18); }
+.banner-teal   { background: linear-gradient(135deg,#0b3030 0%,#071f20 100%); border-bottom: 1px solid rgba(45,212,191,0.18); }
+.banner-lime   { background: linear-gradient(135deg,#243208 0%,#182105 100%); border-bottom: 1px solid rgba(163,230,53,0.18); }
 
 .banner-icon { font-size: 26px; }
 .banner-green  .banner-icon { color: var(--accent-green); }
 .banner-blue   .banner-icon { color: var(--accent-blue); }
 .banner-orange .banner-icon { color: var(--accent-orange); }
 .banner-purple .banner-icon { color: var(--accent-purple); }
+.banner-teal   .banner-icon { color: var(--accent-teal); }
+.banner-lime   .banner-icon { color: var(--accent-lime); }
 
 .banner-label {
     font-size: 10.5px;
@@ -516,6 +522,10 @@ code {
 }
 
 .tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; }
+.project-link { font-size: 13px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; }
+.project-link:hover { color: var(--accent-green); opacity: 1; }
+.project-link .svg-inline--fa { font-size: 12px; }
 .tech-pill {
     padding: 3px 10px;
     background: rgba(88,166,255,0.07);
